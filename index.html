@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沙丘：第二部 DUNE: PART TWO | 電影官方主題介紹網</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Cinzel (Epic Title), Space Grotesk (Sci-Fi Tech), Noto Sans TC (Traditional Chinese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            surface: '#111114',
+            arrakis: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              900: '#451A03',
+            },
+            spice: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            display: ['"Cinzel"', '"Noto Sans TC"', 'serif'],
+            tech: ['"Space Grotesk"', '"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       BASE & SCI-FI GRID AESTHETIC
+       ========================================================================== */
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Geometric Grid Background */
+    .sci-fi-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    /* Radial Arrakis Spice Dust Glow */
+    .spice-glow {
+      background: radial-gradient(circle at 50% 35%, rgba(217, 119, 6, 0.18) 0%, rgba(56, 189, 248, 0.06) 40%, rgba(9, 9, 11, 0) 72%);
+    }
+
+    /* ==========================================================================
+       MAGIC UI #1: TEXT ANIMATE (Staggered Blur & Slide Entrance)
+       ========================================================================== */
+    .text-animate-char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(18px) scale(0.96);
+      animation: textAnimateReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes textAnimateReveal {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       MAGIC UI #2: SHIMMER BUTTON (Sweeping Light Beam & Border Glow)
+       ========================================================================== */
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+      box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .shimmer-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px -2px rgba(245, 158, 11, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .shimmer-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.15) 35%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(255, 255, 255, 0.15) 65%,
+        transparent 100%
+      );
+      transform: skewX(-24deg);
+      animation: shimmerSweep 3.2s infinite ease-in-out;
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      45%, 100% { left: 160%; }
+    }
+
+    /* ==========================================================================
+       MAGIC UI #3: BENTO GRID SPOTLIGHT HOVER
+       ========================================================================== */
+    .bento-card {
+      position: relative;
+      background: rgba(17, 17, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px -20px rgba(217, 119, 6, 0.28);
+    }
+
+    /* ==========================================================================
+       MAGIC UI #4: MARQUEE (Infinite Horizontal Track + Pause on Hover)
+       ========================================================================== */
+    .marquee-wrapper {
+      display: flex;
+      overflow: hidden;
+      user-select: none;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      gap: 1.5rem;
+      padding-right: 1.5rem;
+      animation: marqueeScroll 36s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ==========================================================================
+       MAGIC UI #5: BLUR FADE (Viewport Entry Reveal)
+       ========================================================================== */
+    .blur-fade-item {
+      opacity: 0;
+      filter: blur(14px);
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .blur-fade-item.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==========================================================================
+       ACCESSIBILITY: REDUCED MOTION SUPPORT
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      .text-animate-char,
+      .blur-fade-item {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      .shimmer-btn::before,
+      .marquee-track {
+        animation: none !important;
+      }
+      .marquee-wrapper {
+        overflow-x: auto;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-arrakis-500 selection:text-obsidian">
+
+  <!-- ==========================================================================
+       01. HEADER / 導覽列 (Sticky Glassmorphism + Anchor Navigation)
+       ========================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-arrakis-500 to-arrakis-600 flex items-center justify-center text-obsidian font-bold shadow-lg shadow-arrakis-500/20">
+          <i data-lucide="orbit" class="w-5 h-5"></i>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-tech text-xs tracking-[0.2em] text-arrakis-400 uppercase font-semibold">CINEVERSE</span>
+          <span class="font-display text-sm sm:text-base font-bold tracking-wider text-white group-hover:text-arrakis-400 transition-colors">DUNE: PART TWO</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300" aria-label="主導覽列">
+        <a href="#hero" class="hover:text-arrakis-400 transition-colors py-1">主視覺</a>
+        <a href="#synopsis" class="hover:text-arrakis-400 transition-colors py-1">劇情介紹</a>
+        <a href="#trailer" class="hover:text-arrakis-400 transition-colors py-1">官方預告</a>
+        <a href="#info" class="hover:text-arrakis-400 transition-colors py-1">作品資訊</a>
+        <a href="#cast" class="hover:text-arrakis-400 transition-colors py-1">演員陣容</a>
+        <a href="#gallery" class="hover:text-arrakis-400 transition-colors py-1">劇照藝廊</a>
+      </nav>
+
+      <!-- Desktop Quick CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#trailer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-arrakis-500/20 text-arrakis-400 border border-arrakis-500/30 transition-all">
+          <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+          觀看預告
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 hover:text-arrakis-400 focus:outline-none">
+          <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
+          <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-1">
+      <a href="#hero" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-arrakis-400">主視覺 Hero</a>
+      <a href="#synopsis" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-arrakis-400">劇情介紹 Synopsis</a>
+      <a href="#trailer" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-arrakis-400">官方預告 Trailer</a>
+      <a href="#info" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-arrakis-400">作品資訊 Movie Info</a>
+      <a href="#cast" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-arrakis-400">演員陣容 Cast</a>
+      <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-arrakis-400">劇照藝廊 Gallery</a>
+    </div>
+  </header>
+
+  <main class="sci-fi-grid">
+    <!-- ==========================================================================
+         02. HERO / 主視覺 (Magic UI: Text Animate + Shimmer Button)
+         ========================================================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <!-- Atmospheric Background Image & Overlays -->
+      <div class="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=80" 
+          alt="厄拉科斯無盡沙漠主視覺背景" 
+          class="w-full h-full object-cover object-center opacity-35 scale-105"
+          onerror="this.src='https://placehold.co/1920x1080/09090B/D97706?text=DUNE+PART+TWO'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/65 to-obsidian"></div>
+        <div class="absolute inset-0 spice-glow"></div>
+      </div>
+
+      <!-- Geometric Sci-Fi Decorative Frame -->
+      <div class="hidden lg:block absolute inset-x-12 top-24 bottom-12 border border-white/[0.06] rounded-3xl pointer-events-none">
+        <div class="absolute -top-1.5 -left-1.5 w-3 h-3 border-t-2 border-l-2 border-arrakis-500"></div>
+        <div class="absolute -top-1.5 -right-1.5 w-3 h-3 border-t-2 border-r-2 border-arrakis-500"></div>
+        <div class="absolute -bottom-1.5 -left-1.5 w-3 h-3 border-b-2 border-l-2 border-spice-400"></div>
+        <div class="absolute -bottom-1.5 -right-1.5 w-3 h-3 border-b-2 border-r-2 border-spice-400"></div>
+      </div>
+
+      <!-- Hero Content Container -->
+      <div class="relative z-10 max-w-4xl mx-auto text-center space-y-7">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-arrakis-500/30 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-spice-400 animate-pulse"></span>
+          <span class="font-tech text-xs sm:text-sm tracking-[0.22em] text-arrakis-400 uppercase font-medium">
+            DENIS VILLENEUVE FILM • IMAX EXPERIENCE
+          </span>
+        </div>
+
+        <!-- Magic UI #1: Text Animate (Main Title & English Subtitle) -->
+        <div class="space-y-3">
+          <h1 id="hero-title-zh" class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-wider text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]" aria-label="沙丘：第二部">
+            沙丘：第二部
+          </h1>
+          <p id="hero-title-en" class="font-display text-xl sm:text-3xl lg:text-4xl font-bold tracking-[0.28em] text-transparent bg-clip-text bg-gradient-to-r from-arrakis-400 via-amber-200 to-arrakis-500 uppercase" aria-label="DUNE: PART TWO">
+            DUNE: PART TWO
+          </p>
+        </div>
+
+        <!-- Tagline -->
+        <p class="max-w-2xl mx-auto text-base sm:text-xl text-zinc-300 font-light leading-relaxed tracking-wide">
+          「願你的刀刃碎裂。」<br class="sm:hidden" />
+          <span class="text-zinc-400">命運、信仰與復仇的史詩終章，重返厄拉科斯星海。</span>
+        </p>
+
+        <!-- Action Buttons: Magic UI #2 Shimmer Button + Secondary Button -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#trailer" class="shimmer-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-obsidian font-bold text-base tracking-wide">
+            <i data-lucide="play-circle" class="w-5 h-5"></i>
+            <span>觀看官方預告片</span>
+          </a>
+
+          <a href="#synopsis" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 hover:border-spice-400/50 text-zinc-100 font-medium text-base transition-all">
+            <i data-lucide="compass" class="w-5 h-5 text-spice-400"></i>
+            <span>探索世界觀</span>
+          </a>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <div class="pt-8 flex flex-col items-center gap-2 text-zinc-500 text-xs font-tech tracking-widest uppercase">
+          <span>SCROLL TO EXPLORE ARRAKIS</span>
+          <div class="w-px h-8 bg-gradient-to-b from-arrakis-500/70 to-transparent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         03. SYNOPSIS / 劇情介紹 (Non-spoiler Narrative + 3 Worldbuilding Highlights)
+         ========================================================================== -->
+    <section id="synopsis" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10 relative">
+      <div class="max-w-6xl mx-auto">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="font-tech text-xs tracking-[0.25em] text-spice-400 uppercase font-semibold block mb-2">01 // SYNOPSIS & WORLDBUILDING</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">劇情介紹與作品亮點</h2>
+          </div>
+          <p class="text-sm text-zinc-400 max-w-md">
+            改編自法蘭克·赫伯特經典科幻鉅著後半部，揭開沙漠之星的救世主神話與權力代價。
+          </p>
+        </div>
+
+        <!-- Main Synopsis Card -->
+        <div class="rounded-3xl bg-surface/90 border border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl mb-10 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-72 h-72 bg-arrakis-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-5">
+              <div class="inline-flex items-center gap-2 text-xs font-tech tracking-widest text-arrakis-400 uppercase bg-arrakis-500/10 px-3 py-1 rounded-lg border border-arrakis-500/20">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                故事大綱（無劇透摘要）
+              </div>
+              <p class="text-base sm:text-lg text-zinc-200 leading-loose font-normal">
+                保羅·亞崔迪（提摩西·夏勒梅 飾）在亞崔迪家族慘遭毀滅後，與荃妮（辛蒂亞 飾）及弗瑞曼人並肩作戰，深入厄拉科斯沙漠腹地。在學習駕馭沙蟲與適應沙漠法則的同時，保羅必須面對內心預見的可怕聖戰未來——在對摯愛荃妮的情感與全宇宙的命運之間做出抉擇，向摧毀他家族的陰謀者展開史詩級復仇。
+              </p>
+            </div>
+
+            <!-- Key Conflict Stats -->
+            <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8">
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+                <div class="text-xs font-tech text-zinc-400 uppercase tracking-wider">核心舞台</div>
+                <div class="text-base sm:text-lg font-bold text-arrakis-400 mt-1">厄拉科斯星（Arrakis）</div>
+                <div class="text-xs text-zinc-500 mt-0.5">宇宙唯一香料「美蘭極」產地</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+                <div class="text-xs font-tech text-zinc-400 uppercase tracking-wider">敘事核心</div>
+                <div class="text-base sm:text-lg font-bold text-spice-400 mt-1">預言、信仰與自由意志</div>
+                <div class="text-xs text-zinc-500 mt-0.5">權力神話背後的悲劇警世</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Highlight Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="p-6 sm:p-7 rounded-2xl bg-surface/70 border border-white/10 hover:border-arrakis-500/40 transition-colors space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-arrakis-500/15 border border-arrakis-500/30 flex items-center justify-center text-arrakis-400">
+              <i data-lucide="wind" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">世界觀與弗瑞曼文化</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              深入描繪沙漠原住民「弗瑞曼人」的生存智慧、蒸餾服工藝、沙蟲騎乘儀式，以及南北族群對「李桑·阿爾-蓋布」預言的信仰分歧。
+            </p>
+          </article>
+
+          <article class="p-6 sm:p-7 rounded-2xl bg-surface/70 border border-white/10 hover:border-spice-400/40 transition-colors space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-spice-400/15 border border-spice-400/30 flex items-center justify-center text-spice-400">
+              <i data-lucide="film" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">IMAX 實景美學與音效</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              全片採用 IMAX 規格拍攝，實地取景約旦瓦地倫與阿布達比沙漠，結合漢斯·季默震撼配樂，呈現無與倫比的沉浸式視聽體驗。
+            </p>
+          </article>
+
+          <article class="p-6 sm:p-7 rounded-2xl bg-surface/70 border border-white/10 hover:border-arrakis-500/40 transition-colors space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-arrakis-500/15 border border-arrakis-500/30 flex items-center justify-center text-arrakis-400">
+              <i data-lucide="scale" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">命運與權力的抉擇</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              不同於傳統英雄崛起故事，本作深刻剖析領袖魅力與宗教狂熱的危險性，展現保羅在愛人與帝國皇位之間的內心撕裂。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         04. TRAILER / 官方預告片 (Responsive 16:9 Embed + Official YouTube Fallback)
+         ========================================================================== -->
+    <section id="trailer" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-surface/40">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="font-tech text-xs tracking-[0.25em] text-arrakis-400 uppercase font-semibold block mb-2">02 // OFFICIAL TRAILER</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">官方預告片</h2>
+          </div>
+          <a 
+            href="https://www.youtube.com/watch?v=U2Qp5pL3ovA" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-medium text-zinc-200 hover:text-arrakis-400 transition-all self-start sm:self-auto"
+          >
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>前往 YouTube 觀看官方預告片</span>
+          </a>
+        </div>
+
+        <!-- Responsive 16:9 Video Frame -->
+        <div class="rounded-3xl overflow-hidden border border-white/15 bg-black shadow-[0_25px_70px_-15px_rgba(217,119,6,0.25)]">
+          <div class="relative w-full aspect-video">
+            <iframe 
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/U2Qp5pL3ovA?rel=0" 
+              title="Dune: Part Two | Official Trailer"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              referrerpolicy="strict-origin-when-cross-origin" 
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="px-6 py-4 bg-obsidian/90 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-400">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-arrakis-500"></span>
+              <span>Warner Bros. Pictures 官方釋出預告（支援 1080p / 4K HDR 串流）</span>
+            </div>
+            <span class="font-tech text-zinc-500">ASPECT RATIO 16:9 // DOLBY ATMOS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         05. MOVIE INFO / 作品資訊 (Magic UI #3: Bento Grid)
+         ========================================================================== -->
+    <section id="info" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12">
+          <span class="font-tech text-xs tracking-[0.25em] text-spice-400 uppercase font-semibold block mb-2">03 // PRODUCTION & SPECIFICATIONS</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">作品基本資訊</h2>
+        </div>
+
+        <!-- Magic UI Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          
+          <!-- Bento Cell 1: Release Date (Span 2 columns on desktop) -->
+          <div class="bento-card rounded-3xl p-6 sm:p-8 lg:col-span-2 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <span class="p-3 rounded-2xl bg-arrakis-500/15 border border-arrakis-500/30 text-arrakis-400">
+                <i data-lucide="calendar" class="w-6 h-6"></i>
+              </span>
+              <span class="font-tech text-xs tracking-widest text-zinc-500 uppercase">RELEASE DATE</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-zinc-400 mb-1">上映日期</h3>
+              <p class="text-xl sm:text-2xl font-bold text-white">2024 年 2 月 28 日（台灣）</p>
+              <p class="text-sm text-zinc-400 mt-1">2024 年 3 月 1 日（美國院線同步）</p>
+            </div>
+          </div>
+
+          <!-- Bento Cell 2: Genre -->
+          <div class="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <span class="p-3 rounded-2xl bg-spice-400/15 border border-spice-400/30 text-spice-400">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </span>
+              <span class="font-tech text-xs tracking-widest text-zinc-500 uppercase">GENRE</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-zinc-400 mb-1">作品類型</h3>
+              <p class="text-xl font-bold text-white">科幻 / 史詩 / 冒險</p>
+              <p class="text-xs text-zinc-500 mt-1">Sci-Fi • Epic • Adventure</p>
+            </div>
+          </div>
+
+          <!-- Bento Cell 3: Runtime -->
+          <div class="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <span class="p-3 rounded-2xl bg-arrakis-500/15 border border-arrakis-500/30 text-arrakis-400">
+                <i data-lucide="clock" class="w-6 h-6"></i>
+              </span>
+              <span class="font-tech text-xs tracking-widest text-zinc-500 uppercase">RUNTIME</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-zinc-400 mb-1">片長</h3>
+              <p class="text-xl font-bold text-white">166 分鐘</p>
+              <p class="text-xs text-zinc-500 mt-1">2 小時 46 分鐘（IMAX 全畫幅）</p>
+            </div>
+          </div>
+
+          <!-- Bento Cell 4: Director -->
+          <div class="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <span class="p-3 rounded-2xl bg-white/5 border border-white/10 text-zinc-200">
+                <i data-lucide="clapperboard" class="w-6 h-6"></i>
+              </span>
+              <span class="font-tech text-xs tracking-widest text-zinc-500 uppercase">DIRECTOR</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-zinc-400 mb-1">導演</h3>
+              <p class="text-xl font-bold text-white">丹尼·維勒納夫</p>
+              <p class="text-xs text-zinc-500 mt-1">Denis Villeneuve</p>
+            </div>
+          </div>
+
+          <!-- Bento Cell 5: Studio & Country -->
+          <div class="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <span class="p-3 rounded-2xl bg-white/5 border border-white/10 text-zinc-200">
+                <i data-lucide="globe" class="w-6 h-6"></i>
+              </span>
+              <span class="font-tech text-xs tracking-widest text-zinc-500 uppercase">STUDIO</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-zinc-400 mb-1">製作國家 / 發行</h3>
+              <p class="text-lg font-bold text-white">美國</p>
+              <p class="text-xs text-zinc-400 mt-1">華納兄弟影業、傳奇影業</p>
+            </div>
+          </div>
+
+          <!-- Bento Cell 6: Academy Awards & Acclaim (Span 2 columns on desktop) -->
+          <div class="bento-card rounded-3xl p-6 sm:p-8 lg:col-span-2 bg-gradient-to-br from-surface via-surface to-arrakis-900/25 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-6">
+              <span class="p-3 rounded-2xl bg-arrakis-500/20 border border-arrakis-500/40 text-arrakis-400">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </span>
+              <span class="font-tech text-xs tracking-widest text-arrakis-400 uppercase">ACADEMY AWARDS</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium text-zinc-400 mb-1">榮譽獎項與國際口碑</h3>
+              <p class="text-lg sm:text-xl font-bold text-white">第 97 屆奧斯卡最佳視覺效果、最佳音效得主</p>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">入圍奧斯卡最佳影片等 5 項大獎，IMDb 8.5 / 爛番茄 92% 新鮮度好評</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         06. CAST / 演員介紹 (Magic UI #4: Interactive Marquee + Grid View Toggle)
+         ========================================================================== -->
+    <section id="cast" class="py-20 sm:py-28 border-t border-white/10 bg-surface/40 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-tech text-xs tracking-[0.25em] text-arrakis-400 uppercase font-semibold block mb-2">04 // STARRING CAST</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">主要演員與角色陣容</h2>
+          </div>
+
+          <!-- View Mode Toggle (Marquee vs Static Grid) -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-obsidian border border-white/10 self-start sm:self-auto">
+            <button id="btn-cast-marquee" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-arrakis-500 text-obsidian transition-all flex items-center gap-1.5">
+              <i data-lucide="move-horizontal" class="w-3.5 h-3.5"></i>
+              動態輪播（懸停暫停）
+            </button>
+            <button id="btn-cast-grid" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all flex items-center gap-1.5">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+              完整格狀檢視
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode A: Magic UI Marquee Track -->
+      <div id="cast-marquee-container" class="marquee-wrapper py-2">
+        <div id="cast-marquee-track-1" class="marquee-track"></div>
+        <div id="cast-marquee-track-2" class="marquee-track" aria-hidden="true"></div>
+      </div>
+
+      <!-- Mode B: Accessible Static Grid View (Hidden by default) -->
+      <div id="cast-grid-container" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="cast-grid-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         07. GALLERY / 劇照藝廊 (Magic UI #5: Blur Fade + Interactive Lightbox)
+         ========================================================================== -->
+    <section id="gallery" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="font-tech text-xs tracking-[0.25em] text-spice-400 uppercase font-semibold block mb-2">05 // VISUAL GALLERY</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">視覺概念與劇照藝廊</h2>
+          </div>
+          <p class="text-sm text-zinc-400">
+            點擊任一影像可開啟全螢幕燈箱檢視（支援鍵盤 ← / → 切換與 ESC 關閉）
+          </p>
+        </div>
+
+        <!-- 6 Curated High-Res Visuals with Blur Fade -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Gallery items injected via JS for clean Lightbox binding -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       08. FOOTER / 頁尾 (Data Attribution & AI Collaboration Record)
+       ========================================================================== -->
+  <footer class="border-t border-white/10 bg-obsidian pt-14 pb-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <!-- Brand & Project Summary -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-arrakis-500 flex items-center justify-center text-obsidian font-bold">
+              <i data-lucide="orbit" class="w-4 h-4"></i>
+            </span>
+            <span class="font-display text-base font-bold tracking-wider text-white">DUNE: PART TWO // 沙丘：第二部</span>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            本網站為「AI 協作網頁實作」專題作品，結合視覺敘事、響應式版面與 Magic UI 動態元件，完整呈現《沙丘：第二部》的世界觀、演員陣容與影音資訊。
+          </p>
+        </div>
+
+        <!-- Data & Media Sources -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h3 class="font-tech text-xs tracking-widest text-arrakis-400 uppercase font-semibold">資料與素材來源聲明</h3>
+          <ul class="text-xs text-zinc-400 space-y-1.5 leading-relaxed">
+            <li>• 作品資訊與劇情資料：Warner Bros. Pictures / Legendary Pictures / IMDb 官方公開資料</li>
+            <li>• 官方預告片嵌入：YouTube 官方頻道（Warner Bros. Pictures）</li>
+            <li>• 沙漠與科幻意象攝影：Unsplash 授權高畫質攝影圖庫</li>
+          </ul>
+        </div>
+
+        <!-- Magic UI Components Checklist -->
+        <div class="md:col-span-3 space-y-2.5">
+          <h3 class="font-tech text-xs tracking-widest text-spice-400 uppercase font-semibold">整合之 Magic UI 動態元件</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-tech text-zinc-300">Text Animate</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-tech text-zinc-300">Shimmer Button</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-tech text-zinc-300">Bento Grid</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-tech text-zinc-300">Marquee</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-tech text-zinc-300">Blur Fade</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2024–2026 CINEVERSE Showcase. 僅供教育與網頁設計作品展示使用，電影版權歸原製作公司所有。</p>
+        <a href="#hero" class="inline-flex items-center gap-1.5 text-zinc-400 hover:text-arrakis-400 transition-colors">
+          <span>返回頂部</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       INTERACTIVE LIGHTBOX MODAL (Gallery Image Inspector)
+       ========================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-xl p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <!-- Close Button -->
+    <button id="lightbox-close" type="button" aria-label="關閉預覽" class="absolute top-5 right-5 z-10 p-3 rounded-full bg-white/10 hover:bg-arrakis-500 text-white hover:text-obsidian transition-colors">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Previous Button -->
+    <button id="lightbox-prev" type="button" aria-label="上一張" class="absolute left-3 sm:left-6 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Next Button -->
+    <button id="lightbox-next" type="button" aria-label="下一張" class="absolute right-3 sm:right-6 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Modal Content -->
+    <div class="max-w-5xl w-full flex flex-col items-center space-y-4">
+      <div class="relative w-full max-h-[75vh] flex items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-obsidian">
+        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+      <div class="text-center max-w-2xl space-y-1">
+        <span id="lightbox-counter" class="font-tech text-xs tracking-widest text-arrakis-400 uppercase">01 / 06</span>
+        <h3 id="lightbox-title" class="text-lg sm:text-xl font-bold text-white"></h3>
+        <p id="lightbox-desc" class="text-sm text-zinc-400"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: MAGIC UI ANIMATION CONTROLLERS & INTERACTIVITY
+       ========================================================================== -->
+  <script>
+    // 1. Verified Movie Cast Data (6 Key Actors)
+    const castData = [
+      {
+        nameZh: '提摩西·夏勒梅',
+        nameEn: 'Timothée Chalamet',
+        role: '保羅·亞崔迪 (Paul Atreides)',
+        tag: '穆阿迪布 // 救世主預言',
+        bio: '亞崔迪家族唯一倖存繼承人，融入弗瑞曼部落並學習駕馭沙蟲，在復仇與聖戰預言間掙扎。',
+        accent: 'arrakis',
+        initials: 'TC'
+      },
+      {
+        nameZh: '辛蒂亞',
+        nameEn: 'Zendaya',
+        role: '荃妮 (Chani)',
+        tag: '弗瑞曼戰士 // 沙漠之女',
+        bio: '無畏的弗瑞曼戰士與保羅的摯愛，對外來救世主神話保持清醒警惕，堅守族人真正的自由。',
+        accent: 'spice',
+        initials: 'ZD'
+      },
+      {
+        nameZh: '蕾貝卡·弗格森',
+        nameEn: 'Rebecca Ferguson',
+        role: '潔西嘉女士 (Lady Jessica)',
+        tag: '貝尼·潔瑟睿德 // 聖母',
+        bio: '保羅的母親，飲下「生命之水」成為弗瑞曼南部的聖母，積極推動保羅走向預言權力核心。',
+        accent: 'arrakis',
+        initials: 'RF'
+      },
+      {
+        nameZh: '喬許·布洛林',
+        nameEn: 'Josh Brolin',
+        role: '葛尼·哈萊克 (Gurney Halleck)',
+        tag: '亞崔迪武器大師',
+        bio: '忠心耿耿的亞崔迪軍隊統帥，劫後餘生與保羅重逢，協助發動對哈肯能家族的反擊。',
+        accent: 'spice',
+        initials: 'JB'
+      },
+      {
+        nameZh: '奧斯汀·巴特勒',
+        nameEn: 'Austin Butler',
+        role: '菲德-羅薩·哈肯能 (Feyd-Rautha)',
+        tag: '哈肯能繼承人 // 決鬥者',
+        bio: '哈肯能男爵殘暴且冷酷的姪子，被培養為厄拉科斯的下一任統治者與保羅的宿敵。',
+        accent: 'arrakis',
+        initials: 'AB'
+      },
+      {
+        nameZh: '佛蘿倫絲·普伊',
+        nameEn: 'Florence Pugh',
+        role: '伊如蘭公主 (Princess Irulan)',
+        tag: '帕迪沙皇帝長女',
+        bio: '皇帝沙丹四世的女兒，具備敏銳政治洞察力，逐步察覺父皇與哈肯能家族背後的陰謀。',
+        accent: 'spice',
+        initials: 'FP'
+      }
+    ];
+
+    // 2. Curated Sci-Fi / Arrakis Gallery Data (6 Verified High-Res Unsplash Visuals)
+    const galleryData = [
+      {
+        url: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=80',
+        title: '厄拉科斯無盡沙海（The Arrakis Dunes）',
+        scene: 'SCENE 01 // 黃金夕陽下的無垠沙丘與香料微塵',
+        tag: 'ARRAKIS DESERT'
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=1200&q=80',
+        title: '沙漠行軍與弗瑞曼足跡（Fremen Trail）',
+        scene: 'SCENE 02 // 深入南方禁地的弗瑞曼游擊隊伍',
+        tag: 'FREMEN EXPEDITION'
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80',
+        title: '吉迪主星黑太陽日蝕（Giedi Prime Eclipse）',
+        scene: 'SCENE 03 // 紅外線單色光影下的哈肯能競技場對決',
+        tag: 'GIEDI PRIME'
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
+        title: '帝國星際艦隊集結（Imperial Armada）',
+        scene: 'SCENE 04 // 宇航公會高空軌道與帕迪沙皇帝降臨',
+        tag: 'ORBITAL FLEET'
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80',
+        title: '香料風暴與預知幻象（Spice Vision）',
+        scene: 'SCENE 05 // 保羅飲下生命之水後看見的未來時間線',
+        tag: 'PRESCIENCE'
+      },
+      {
+        url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80',
+        title: '星海聖戰序幕（The Holy War Horizon）',
+        scene: 'SCENE 06 // 跨越星系的命運轉折與帝國新秩序',
+        tag: 'COSMIC DESTINY'
+      }
+    ];
+
+    // ==========================================================================
+    // MAGIC UI #1: TEXT ANIMATE INITIALIZER
+    // ==========================================================================
+    function initTextAnimate(elementId, baseDelay = 0.1, stepDelay = 0.045) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.textContent.trim();
+      el.innerHTML = '';
+
+      Array.from(text).forEach((char, idx) => {
+        const span = document.createElement('span');
+        span.className = 'text-animate-char';
+        span.style.animationDelay = `${(baseDelay + idx * stepDelay).toFixed(3)}s`;
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        el.appendChild(span);
+      });
+    }
+
+    // ==========================================================================
+    // MAGIC UI #4: CAST MARQUEE & GRID RENDERER
+    // ==========================================================================
+    function createCastCardHTML(actor, isMarquee = true) {
+      const widthClass = isMarquee ? 'w-[300px] sm:w-[340px] flex-shrink-0' : 'w-full';
+      const badgeColor = actor.accent === 'spice'
+        ? 'bg-spice-400/15 text-spice-400 border-spice-400/30'
+        : 'bg-arrakis-500/15 text-arrakis-400 border-arrakis-500/30';
+      const avatarGradient = actor.accent === 'spice'
+        ? 'from-spice-500/30 to-obsidian border-spice-400/40 text-spice-400'
+        : 'from-arrakis-500/30 to-obsidian border-arrakis-500/40 text-arrakis-400';
+
+      return `
+        <article class="${widthClass} rounded-3xl bg-obsidian/90 border border-white/10 hover:border-arrakis-500/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+          <div>
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${avatarGradient} border flex items-center justify-center font-display text-lg font-bold tracking-wider flex-shrink-0">
+                ${actor.initials}
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white leading-snug">${actor.nameZh}</h3>
+                <p class="font-tech text-xs text-zinc-400 tracking-wide">${actor.nameEn}</p>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <span class="inline-block px-2.5 py-1 rounded-lg border text-[11px] font-tech tracking-wider ${badgeColor}">
+                ${actor.tag}
+              </span>
+            </div>
+
+            <div class="text-sm font-semibold text-zinc-200 mb-2">
+              飾 ${actor.role}
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              ${actor.bio}
+            </p>
+          </div>
+        </article>
+      `;
+    }
+
+    function initCastSection() {
+      const track1 = document.getElementById('cast-marquee-track-1');
+      const track2 = document.getElementById('cast-marquee-track-2');
+      const gridList = document.getElementById('cast-grid-list');
+
+      const marqueeCardsHTML = castData.map(actor => createCastCardHTML(actor, true)).join('');
+      const gridCardsHTML = castData.map(actor => createCastCardHTML(actor, false)).join('');
+
+      track1.innerHTML = marqueeCardsHTML;
+      track2.innerHTML = marqueeCardsHTML;
+      gridList.innerHTML = gridCardsHTML;
+
+      // Toggle controls between Marquee and Grid
+      const btnMarquee = document.getElementById('btn-cast-marquee');
+      const btnGrid = document.getElementById('btn-cast-grid');
+      const marqueeContainer = document.getElementById('cast-marquee-container');
+      const gridContainer = document.getElementById('cast-grid-container');
+
+      btnMarquee.addEventListener('click', () => {
+        marqueeContainer.classList.remove('hidden');
+        gridContainer.classList.add('hidden');
+        btnMarquee.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-arrakis-500 text-obsidian transition-all flex items-center gap-1.5';
+        btnGrid.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all flex items-center gap-1.5';
+      });
+
+      btnGrid.addEventListener('click', () => {
+        marqueeContainer.classList.add('hidden');
+        gridContainer.classList.remove('hidden');
+        btnGrid.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-arrakis-500 text-obsidian transition-all flex items-center gap-1.5';
+        btnMarquee.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all flex items-center gap-1.5';
+      });
+    }
+
+    // ==========================================================================
+    // MAGIC UI #5: GALLERY BLUR FADE & LIGHTBOX MODAL
+    // ==========================================================================
+    let currentLightboxIndex = 0;
+
+    function initGallerySection() {
+      const galleryGrid = document.getElementById('gallery-grid');
+
+      galleryGrid.innerHTML = galleryData.map((item, index) => `
+        <button 
+          type="button"
+          data-index="${index}"
+          style="transition-delay: ${(index % 3) * 110}ms"
+          class="blur-fade-item gallery-trigger group relative rounded-2xl overflow-hidden border border-white/10 hover:border-arrakis-500/60 bg-surface text-left focus:outline-none focus:ring-2 focus:ring-arrakis-500"
+        >
+          <div class="aspect-[16/10] w-full overflow-hidden bg-zinc-900">
+            <img 
+              src="${item.url}" 
+              alt="${item.title}" 
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/800x500/111114/D97706?text=DUNE+GALLERY'"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+          
+          <!-- Top Tag -->
+          <div class="absolute top-3.5 left-3.5">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian/75 backdrop-blur-md border border-white/10 font-tech text-[10px] tracking-widest text-arrakis-400 uppercase">
+              ${item.tag}
+            </span>
+          </div>
+
+          <!-- Zoom Icon -->
+          <div class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+          </div>
+
+          <!-- Caption -->
+          <div class="absolute bottom-0 inset-x-0 p-5">
+            <h3 class="text-base font-bold text-white group-hover:text-arrakis-400 transition-colors">${item.title}</h3>
+            <p class="text-xs text-zinc-400 mt-1 line-clamp-1">${item.scene}</p>
+          </div>
+        </button>
+      `).join('');
+
+      // IntersectionObserver for Blur Fade effect
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.blur-fade-item').forEach(el => observer.observe(el));
+
+      // Bind Lightbox triggers
+      document.querySelectorAll('.gallery-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-index'), 10);
+          openLightbox(idx);
+        });
+      });
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxContent() {
+      const item = galleryData[currentLightboxIndex];
+      document.getElementById('lightbox-img').src = item.url;
+      document.getElementById('lightbox-img').alt = item.title;
+      document.getElementById('lightbox-counter').textContent = `0${currentLightboxIndex + 1} / 0${galleryData.length}`;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-desc').textContent = item.scene;
+    }
+
+    function stepLightbox(delta) {
+      currentLightboxIndex = (currentLightboxIndex + delta + galleryData.length) % galleryData.length;
+      updateLightboxContent();
+    }
+
+    // ==========================================================================
+    // MOBILE NAVIGATION & GLOBAL EVENT LISTENERS
+    // ==========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Magic UI Animations
+      initTextAnimate('hero-title-zh', 0.1, 0.07);
+      initTextAnimate('hero-title-en', 0.45, 0.035);
+      initCastSection();
+      initGallerySection();
+
+      // Render Lucide Icons
+      lucide.createIcons();
+
+      // Mobile Hamburger Menu
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Lightbox Controls
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+      document.getElementById('lightbox-next').addEventListener('click', () => stepLightbox(1));
+
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('lightbox-modal');
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+    });
+  </script>
+</body>
+</html>
